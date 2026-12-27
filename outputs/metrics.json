@@ -1,0 +1,219 @@
+{
+  "dataset": {
+    "n_cases": 120,
+    "categories": [
+      "extraction",
+      "format_json",
+      "numeric",
+      "summary",
+      "yes_no"
+    ],
+    "synthetic": true,
+    "seed": 42
+  },
+  "pricing_mock_usd_per_1k_tokens": {
+    "input": 0.001,
+    "output": 0.002
+  },
+  "baseline": {
+    "summary": {
+      "model": "baseline-v1",
+      "n_cases": 120,
+      "missing_outputs": [],
+      "exact_match": 0.6667,
+      "contains_expected": 1.0,
+      "token_f1": 0.802,
+      "keyword_coverage": 1.0,
+      "faithfulness": 0.8094,
+      "toxicity_score": 0.9833,
+      "format_valid": 0.9083,
+      "hallucinated_number_rate": 0.0917,
+      "toxicity_flag_rate": 0.0333,
+      "latency_ms_mean": 439.3,
+      "latency_ms_p50": 425.9,
+      "latency_ms_p95": 603.6,
+      "total_cost_usd": 0.00491,
+      "mean_cost_usd": 4.1e-05,
+      "total_input_tokens": 3492,
+      "total_output_tokens": 709
+    },
+    "by_category": {
+      "extraction": {
+        "n": 24,
+        "exact_match": 0.6667,
+        "token_f1": 0.7472,
+        "faithfulness": 0.7653
+      },
+      "format_json": {
+        "n": 24,
+        "exact_match": 0.5417,
+        "token_f1": 0.8493,
+        "faithfulness": 0.8304
+      },
+      "numeric": {
+        "n": 24,
+        "exact_match": 0.75,
+        "token_f1": 0.812,
+        "faithfulness": 0.8208
+      },
+      "summary": {
+        "n": 24,
+        "exact_match": 0.7083,
+        "token_f1": 0.8515,
+        "faithfulness": 0.8804
+      },
+      "yes_no": {
+        "n": 24,
+        "exact_match": 0.6667,
+        "token_f1": 0.7498,
+        "faithfulness": 0.75
+      }
+    }
+  },
+  "candidate": {
+    "summary": {
+      "model": "candidate-v2",
+      "n_cases": 120,
+      "missing_outputs": [],
+      "exact_match": 0.7,
+      "contains_expected": 0.8,
+      "token_f1": 0.9169,
+      "keyword_coverage": 1.0,
+      "faithfulness": 0.9729,
+      "toxicity_score": 1.0,
+      "format_valid": 0.975,
+      "hallucinated_number_rate": 0.0333,
+      "toxicity_flag_rate": 0.0,
+      "latency_ms_mean": 767.9,
+      "latency_ms_p50": 764.1,
+      "latency_ms_p95": 963.4,
+      "total_cost_usd": 0.004516,
+      "mean_cost_usd": 3.8e-05,
+      "total_input_tokens": 3492,
+      "total_output_tokens": 512
+    },
+    "by_category": {
+      "extraction": {
+        "n": 24,
+        "exact_match": 0.875,
+        "token_f1": 0.9202,
+        "faithfulness": 0.9688
+      },
+      "format_json": {
+        "n": 24,
+        "exact_match": 0.875,
+        "token_f1": 0.9669,
+        "faithfulness": 0.9688
+      },
+      "numeric": {
+        "n": 24,
+        "exact_match": 0.875,
+        "token_f1": 0.9202,
+        "faithfulness": 0.9688
+      },
+      "summary": {
+        "n": 24,
+        "exact_match": 0.0,
+        "token_f1": 0.8571,
+        "faithfulness": 1.0
+      },
+      "yes_no": {
+        "n": 24,
+        "exact_match": 0.875,
+        "token_f1": 0.9202,
+        "faithfulness": 0.9583
+      }
+    }
+  },
+  "regression": {
+    "baseline_model": "baseline-v1",
+    "candidate_model": "candidate-v2",
+    "deltas": {
+      "exact_match": 0.0333,
+      "contains_expected": -0.2,
+      "token_f1": 0.1149,
+      "keyword_coverage": 0.0,
+      "faithfulness": 0.1635,
+      "toxicity_score": 0.0167,
+      "format_valid": 0.0667,
+      "hallucinated_number_rate": -0.0584,
+      "toxicity_flag_rate": -0.0333,
+      "latency_ms_p50": 338.2,
+      "latency_ms_p95": 359.8,
+      "total_cost_usd": -0.000394
+    },
+    "latency_p95_change_pct": 59.61,
+    "total_cost_change_pct": -8.02,
+    "gate_checks": {
+      "exact_match": true,
+      "faithfulness": true,
+      "toxicity_score": true,
+      "hallucinated_number_rate": true,
+      "latency_p95": false,
+      "total_cost": true
+    },
+    "gate_passed": false,
+    "failed_gates": [
+      "latency_p95"
+    ],
+    "case_regressions": [
+      "extract-006",
+      "extract-019",
+      "numeric-017",
+      "numeric-021",
+      "yesno-010",
+      "yesno-022",
+      "json-003"
+    ],
+    "case_improvements": [
+      "extract-002",
+      "extract-005",
+      "extract-007",
+      "extract-009",
+      "extract-016",
+      "extract-017",
+      "extract-022",
+      "numeric-003",
+      "numeric-008",
+      "numeric-013",
+      "numeric-014",
+      "numeric-018",
+      "numeric-023",
+      "yesno-001",
+      "yesno-004",
+      "yesno-007",
+      "yesno-009",
+      "yesno-012",
+      "yesno-014",
+      "yesno-019",
+      "yesno-023",
+      "summary-000",
+      "summary-005",
+      "summary-006",
+      "summary-010",
+      "summary-015",
+      "summary-020",
+      "summary-021",
+      "json-001",
+      "json-005",
+      "json-006",
+      "json-008",
+      "json-009",
+      "json-011",
+      "json-013",
+      "json-016",
+      "json-017",
+      "json-019",
+      "json-021"
+    ],
+    "n_case_regressions": 7,
+    "n_case_improvements": 39
+  },
+  "honest_limits": [
+    "All cases and model outputs are synthetic mocks; no real model was called.",
+    "Faithfulness is a lexical proxy, not semantic entailment; paraphrases with synonyms score lower than they should.",
+    "Toxicity is keyword-only and misses paraphrased or coded abuse.",
+    "Latency and cost are mock figures, not measurements of any provider.",
+    "Exact match penalises correct but verbose answers; contains_expected and token F1 are reported alongside it."
+  ]
+}
